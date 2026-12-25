@@ -1,3 +1,4 @@
+
 import Fastify from 'fastify';
 import { ParserService } from './parser/parser.service';
 import { getPhoneDetails } from './parser/parser.phone-details';
@@ -51,7 +52,8 @@ server.get('/:slug', async (request) => {
 
 const start = async () => {
   try {
-    await server.listen({ port: 4000 });
+    const port = Number(process.env.PORT) || 4000;
+    await server.listen({ port, host: '0.0.0.0' });
   } catch (err) {
     server.log.error(err);
     process.exit(1);
